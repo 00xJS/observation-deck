@@ -119,7 +119,7 @@
 
         /* ---------- Bento grid ---------- */
 
-        .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 150px; grid-auto-flow: dense; gap: 10px; padding-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 150px; grid-auto-flow: dense; gap: 10px; }
         .tile { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; text-align: left; color: inherit; padding: 0; transition: border-color 0.15s, transform 0.15s; min-width: 0; font-size: inherit; }
         .tile:hover { border-color: var(--c); transform: translateY(-2px); }
         .tile.big { grid-column: span 2; grid-row: span 2; }
@@ -145,6 +145,30 @@
         .st.priv { color: #b39dff; }
         .st.work { color: #fdba74; }
         .st.oss { color: var(--muted); }
+        .board { padding-bottom: 40px; }
+        .group { margin-top: 26px; }
+        .group:first-child { margin-top: 6px; }
+        .ghead { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--c); }
+        .ghead h2 { margin: 0; font-size: 18px; font-weight: 600; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .ghead .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); font-weight: 500; }
+        .ghead .n { font-family: var(--mono); font-size: 11.5px; color: var(--faint); font-weight: 400; }
+        .ghead p { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; max-width: 760px; }
+
+        /* Stand-in for projects with no screenshot: what it is and what it's built with */
+        .poster { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px 20px; overflow: hidden;
+            background:
+                linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 28px,
+                linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 100%,
+                radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%),
+                var(--panel-2); }
+        .poster .pk { font-family: var(--mono); font-weight: 600; font-size: clamp(17px, 2.4vw, 26px); letter-spacing: 0.02em; line-height: 1.15; color: var(--c); text-transform: uppercase; }
+        .poster .ps { display: flex; flex-wrap: wrap; gap: 6px; }
+        .poster .ps span { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 8px; background: rgba(10, 12, 15, 0.55); }
+        .poster .pn { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+        .drawer .shot.text { aspect-ratio: auto; min-height: 150px; }
+        .drawer .shot.text .poster { min-height: 150px; }
+        .drawer .shot.text .poster .pk { font-size: 22px; }
+
         .empty { grid-column: 1 / -1; color: var(--faint); text-align: center; padding: 40px 0; font-family: var(--mono); font-size: 13px; }
 
         /* ---------- Drawer ---------- */
@@ -199,6 +223,9 @@
         @media (max-width: 720px) {
             .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 140px; }
             .search { width: 100%; }
+            .seg { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: thin; }
+            .seg button { flex: none; }
+            .ghead p { font-size: 13px; }
             .search input { flex: 1; width: auto; }
         }
         @media (max-width: 480px) {
@@ -231,7 +258,7 @@
         <header class="intro">
             <p class="who" id="who">JS · 00xJS</p>
             <h1>Everything I've built, on one board.</h1>
-            <p class="lede">Data work by day, web tools and reverse engineering by night. Filter by interest, search by stack, and click any tile for the story behind it.</p>
+            <p class="lede">Data work by day, web tools and reverse engineering by night. Projects are grouped by interest with the main ones first. Filter, search by stack, and click any tile for the story behind it.</p>
         </header>
 
         <section class="kpis" id="kpis" aria-label="Portfolio stats"></section>
@@ -241,15 +268,15 @@
             <div class="search">
                 <input id="q" type="search" placeholder="Search name or stack…" aria-label="Search projects">
                 <select id="sort" aria-label="Sort projects">
-                    <option value="shuffle">Shuffle</option>
                     <option value="featured">Featured</option>
                     <option value="newest">Newest</option>
                     <option value="name">A–Z</option>
+                    <option value="shuffle">Shuffle</option>
                 </select>
             </div>
         </div>
 
-        <main class="grid" id="grid" aria-live="polite">
+        <main class="board" id="grid" aria-live="polite">
             <noscript><p class="empty">Enable JavaScript to view the deck, or browse the <a href="https://github.com/00xJS">projects on GitHub</a>.</p></noscript>
         </main>
     </div>
@@ -308,30 +335,23 @@
             return '<span class="st oss">open source</span>';
         }
 
-        /* Stand-in visual for projects without a screenshot: a bar chart in the project's colour */
-        function chartSVG(p, color) {
-            let h = 7;
-            for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-            const rnd = () => ((h = (h * 1103515245 + 12345) >>> 0) / 4294967296);
-            let bars = '';
-            for (let i = 0; i < 24; i++) {
-                const v = 20 + rnd() * 70 + i * 2;
-                bars += `<rect x="${12 + i * 16}" y="${190 - v}" width="10" height="${v}" rx="2" fill="${color}" opacity="${(0.35 + i / 40).toFixed(2)}"/>`;
-            }
-            return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="400" height="210" fill="#161a21"/>
-                ${[50, 90, 130, 170].map((y) => `<line x1="0" x2="400" y1="${y}" y2="${y}" stroke="rgba(255,255,255,0.06)"/>`).join('')}
-                ${bars}
-                <text x="200" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="${color}">${esc(p.kind.toUpperCase())}</text>
-            </svg>`;
+        /* Stand-in for projects without a screenshot: the kind of work and its stack, no invented data */
+        function poster(p) {
+            const note = p.work ? 'Internal work project' : p.private ? 'Private build' : upstream(p) ? 'Open-source contribution' : 'No screenshot yet';
+            return `<div class="poster">
+                <span class="pn">${esc(note)}</span>
+                <span class="pk">${esc(p.kind)}</span>
+                <span class="ps">${(p.stack || []).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</span>
+            </div>`;
         }
 
-        /* Screenshot (or the chart if there is none / it fails to load) */
+        /* Screenshot (or the text card if there is none / it fails to load) */
         function visual(box, p, color, alt) {
             const src = img(p);
-            if (!src) { box.innerHTML = chartSVG(p, color); return; }
+            const text = () => { box.classList.add('text'); box.innerHTML = poster(p); };
+            if (!src) { text(); return; }
             box.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${p.imageFit === 'portrait' ? 'contain' : ''}">`;
-            box.querySelector('img').addEventListener('error', () => { box.innerHTML = chartSVG(p, color); }, { once: true });
+            box.querySelector('img').addEventListener('error', text, { once: true });
         }
 
         /* ---------- Tiles ---------- */
@@ -359,19 +379,48 @@
             return b;
         }
 
+        // Featured order: flagships, then projects with a screenshot, then the rest (manifest order within each)
+        const weight = (p) => (p.flagship ? 0 : img(p) ? 1 : 2);
+        const featured = (list) => [...list].sort((a, b) => weight(a) - weight(b));
+        const gridOf = (list) => {
+            const g = document.createElement('div');
+            g.className = 'grid';
+            list.forEach((p) => g.appendChild(tile(p)));
+            return g;
+        };
+
         function render() {
             const q = $('q').value.trim().toLowerCase();
             const sort = $('sort').value;
             let list = D.projects
                 .filter((p) => filter === 'all' || p.constellation === filter)
                 .filter((p) => !q || [p.name, p.description, p.kind, ...(p.stack || [])].join(' ').toLowerCase().includes(q));
+            const board = $('grid');
+            board.innerHTML = '';
+            if (!list.length) { board.innerHTML = '<p class="empty">No projects match that search.</p>'; return; }
+
+            // Featured with no search: one section per interest, each with its blurb
+            if (sort === 'featured' && !q) {
+                D.constellations.forEach((c) => {
+                    const items = featured(list.filter((p) => p.constellation === c.id));
+                    if (!items.length) return;
+                    const sec = document.createElement('section');
+                    sec.className = 'group';
+                    sec.style.setProperty('--c', c.color);
+                    sec.setAttribute('aria-label', c.name);
+                    sec.innerHTML = `<header class="ghead"><h2>${esc(c.name)} <span class="sub">${esc(c.subtitle || '')}</span> <span class="n">${items.length}</span></h2>${c.blurb ? `<p>${esc(c.blurb)}</p>` : ''}</header>`;
+                    sec.appendChild(gridOf(items));
+                    board.appendChild(sec);
+                });
+                return;
+            }
+
+            if (sort === 'featured') list = featured(list);
             if (sort === 'shuffle') list = [...list].sort((a, b) => rank.get(a.id) - rank.get(b.id));
+            // Undated projects (the work ones) keep their manifest order after the dated ones
             if (sort === 'newest') list = [...list].sort((a, b) => (b.started || '').localeCompare(a.started || ''));
             if (sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-            const grid = $('grid');
-            grid.innerHTML = '';
-            list.forEach((p) => grid.appendChild(tile(p)));
-            if (!list.length) grid.innerHTML = '<p class="empty">No projects match that search.</p>';
+            board.appendChild(gridOf(list));
         }
 
         /* ---------- KPIs + system status ---------- */

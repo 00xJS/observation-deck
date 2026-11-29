@@ -2,7 +2,7 @@
 
 Everything I've built, on one board. The deck is a dashboard-style portfolio:
 - KPI tiles across the top: projects, live sites, interests, contributions, latest push
-- projects shuffle on every visit; sort by Featured, Newest or A–Z, filter by interest, or search by name or stack
+- projects are grouped by interest with the flagships first (Featured); sort by Newest, A–Z or Shuffle, filter by interest, or search by name or stack
 - a bento grid where flagship projects get the big tiles
 - a detail drawer for each project, with why it exists, highlights, stack and links
 
@@ -12,7 +12,7 @@ Everything I've built, on one board. The deck is a dashboard-style portfolio:
 
 - [`projects.json`](projects.json) is the single source of truth. It has three parts:
   - `profile`: the handle and the stats used in the KPI tiles.
-  - `constellations`: the interest groups, each with a name, colour and blurb. They drive the filter buttons and tile colours. The key name dates from the earlier star-chart design.
+  - `constellations`: the interest groups, each with a name, colour and blurb. They drive the filter buttons, the section headings and tile colours. The key name dates from the earlier star-chart design.
   - `projects`: one entry per project. `constellation` sets its interest. These optional fields change how it's shown:
     - `url`: the live site
     - `repo`: the GitHub repo name, or `owner/name` for someone else's repo I contribute to (the drawer links my merged pull requests there)
@@ -28,7 +28,7 @@ Everything I've built, on one board. The deck is a dashboard-style portfolio:
   - It also lists my public repos that have no card yet, under `untracked` in `github.json` and as a warning on the workflow run. Forks are skipped. Add a repo name to `profile.ignoreRepos` in `projects.json` to leave it off on purpose. Private repos aren't checked, because both outputs are public.
   - It needs a token for GraphQL; the Actions token is enough. Locally: `GITHUB_TOKEN=$(gh auth token) npm run github`.
 - A [weekly GitHub Action](.github/workflows/update-screenshots.yml) runs both scripts and commits the results, so the live badges and KPI tiles stay current.
-- `index.html` renders everything with no build step. Projects without a screenshot get a generated bar-chart tile in their interest's colour. The design is dark-only (`color-scheme: dark`).
+- `index.html` renders everything with no build step. Projects without a screenshot get a text card showing the kind of work and its stack, in their interest's colour. The design is dark-only (`color-scheme: dark`).
 - Every project has a shareable link, `/#p-<id>`, that opens its drawer.
 
 ```bash

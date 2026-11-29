@@ -471,7 +471,8 @@
           {"text": "Built the shared world: up to 8 players in one city, with a network protocol that turns away mismatched game versions when someone joins", "links": ["https://github.com/whompay/SaintsReborn/pull/38", "https://github.com/whompay/SaintsReborn/pull/56"]},
           {"text": "Fixed players who joined a game getting stuck on a black loading screen after a story mission's opening cutscene, so missions now play through for everyone", "links": ["https://github.com/whompay/SaintsReborn/pull/41"]},
           {"text": "Fixed whole-game freezes in busy sessions at shops and in fights, by tracing them through the game's disassembly to two deadlocks in how it draws character shadows and clothing", "links": ["https://github.com/whompay/SaintsReborn/pull/39", "https://github.com/whompay/SaintsReborn/pull/42"]},
-          "Five pull requests merged, about 36,000 lines added"
+          {"text": "Fixed the pause menu's Achievements option locking the menu up for the rest of the session", "links": ["https://github.com/whompay/SaintsReborn/pull/55"]},
+          "Six pull requests merged, about 36,800 lines added"
         ]
       }
     },
@@ -510,7 +511,9 @@
         "highlights": [
           {"text": "Color grading: lifting the shadows turned near-black areas into blue specks — fixed", "links": ["https://github.com/storytold/filmcraft/pull/2153"]},
           {"text": "Timeline: moving a clip that was selected twice left one clip on two tracks; the move is now refused", "links": ["https://github.com/storytold/filmcraft/pull/2132"]},
-          {"text": "Automation API: applying an effect or starting an export now reports back what happened and where to follow the export", "links": ["https://github.com/storytold/filmcraft/pull/1841", "https://github.com/storytold/filmcraft/pull/2125"]}
+          {"text": "Automation API: applying an effect or starting an export now reports back what happened and where to follow the export", "links": ["https://github.com/storytold/filmcraft/pull/1841", "https://github.com/storytold/filmcraft/pull/2125"]},
+          {"text": "Automation API: a command run by a script no longer opens a settings dialog that the script can neither see nor close", "links": ["https://github.com/storytold/filmcraft/pull/1854"]},
+          {"text": "Workspace: the panel layout in use when the app closes now comes back at the next launch, saved or not", "links": ["https://github.com/storytold/filmcraft/pull/2425"]}
         ]
       }
     },
