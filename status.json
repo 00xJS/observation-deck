@@ -1,89 +1,103 @@
 {
-  "generatedAt": "2026-11-23T17:32:03.739Z",
+  "generatedAt": "2026-11-30T00:06:00.423Z",
   "projects": {
     "sr1-map-studio": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 843,
-      "capturedAt": "2026-11-23T17:32:06.647Z"
+      "responseMs": 674,
+      "capturedAt": "2026-11-30T00:06:03.162Z",
+      "issues": []
     },
     "sr1-creator": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 924,
-      "capturedAt": "2026-11-23T17:32:09.653Z"
+      "responseMs": 839,
+      "capturedAt": "2026-11-30T00:06:06.092Z",
+      "issues": []
     },
     "chronoticker": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 2433,
-      "capturedAt": "2026-11-23T17:32:14.368Z"
+      "responseMs": 2506,
+      "capturedAt": "2026-11-30T00:06:11.049Z",
+      "issues": []
     },
     "blockwatch": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 2010,
-      "capturedAt": "2026-11-23T17:32:18.733Z"
+      "responseMs": 1688,
+      "capturedAt": "2026-11-30T00:06:15.053Z",
+      "issues": []
     },
     "cashflow-comp": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1494,
-      "capturedAt": "2026-11-23T17:32:22.520Z"
+      "responseMs": 2719,
+      "capturedAt": "2026-11-30T00:06:20.065Z",
+      "issues": []
     },
     "project401k": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1463,
-      "capturedAt": "2026-11-23T17:32:26.287Z"
+      "responseMs": 1342,
+      "capturedAt": "2026-11-30T00:06:23.682Z",
+      "issues": []
     },
     "calculat-bur": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1608,
-      "capturedAt": "2026-11-23T17:32:30.208Z"
+      "responseMs": 1559,
+      "capturedAt": "2026-11-30T00:06:27.516Z",
+      "issues": []
     },
     "dca": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1358,
-      "capturedAt": "2026-11-23T17:32:33.848Z"
+      "responseMs": 1386,
+      "capturedAt": "2026-11-30T00:06:31.200Z",
+      "issues": []
     },
     "pogo-metrics": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1503,
-      "capturedAt": "2026-11-23T17:32:38.111Z"
+      "responseMs": 1721,
+      "capturedAt": "2026-11-30T00:06:35.474Z",
+      "issues": []
     },
     "trainer-model": {
       "up": true,
       "httpStatus": 304,
       "responseMs": 2002,
-      "capturedAt": "2026-11-23T17:32:42.439Z"
+      "capturedAt": "2026-11-30T00:06:39.832Z",
+      "issues": []
     },
     "silph-relay": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1331,
-      "capturedAt": "2026-11-23T17:32:46.066Z"
+      "responseMs": 1335,
+      "capturedAt": "2026-11-30T00:06:43.461Z",
+      "issues": []
     },
     "degen": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1787,
-      "capturedAt": "2026-11-23T17:32:50.136Z"
+      "responseMs": 1676,
+      "capturedAt": "2026-11-30T00:06:47.402Z",
+      "issues": []
     },
     "mickeys": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1277,
-      "capturedAt": "2026-11-23T17:32:53.745Z"
+      "responseMs": 1409,
+      "capturedAt": "2026-11-30T00:06:51.160Z",
+      "issues": []
     },
     "icombo": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1503,
-      "capturedAt": "2026-11-23T17:32:57.518Z"
+      "responseMs": 1391,
+      "capturedAt": "2026-11-30T00:06:54.815Z",
+      "issues": []
     }
   }
 }
