@@ -48,7 +48,7 @@
       "name": "Tools & Experiments",
       "subtitle": "Utilities, ports & hacks",
       "color": "#6ee7a8",
-      "blurb": "Small tools and deep dives: remote control between a PC, a Mac and an iPhone, an image combiner, a browser extension, old games ported to Apple Silicon, a PSP audio streamer, a Discord activity dashboard, a playlist sorter and an early data notebook."
+      "blurb": "Small tools and deep dives: remote control between a PC, a Mac and an iPhone, an image combiner, a browser extension, old games ported to Apple Silicon, a PSP audio streamer, a Discord activity dashboard, an Apple Music playlist sorter and an early data notebook."
     },
     {
       "id": "stilwater",
@@ -1069,8 +1069,8 @@
       }
     },
     {
-      "id": "fm-playlist-bot",
-      "name": "FM Playlist Bot",
+      "id": "apple-music-playlist-bot",
+      "name": "Apple Music Playlist Bot",
       "constellation": "tools",
       "kind": "Python tool",
       "private": true,
