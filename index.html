@@ -40,7 +40,10 @@
 
     <style>
         :root {
-            color-scheme: dark;    /* dark-only deck: native controls, scrollbars, form widgets follow */
+            color-scheme: dark;    /* native controls, scrollbars and form widgets follow the theme */
+            --priv: #b39dff; --work: #fdba74;
+            --bar-bg: rgba(10, 12, 15, 0.85); --chip-bg: rgba(10, 12, 15, 0.55); --scrim: rgba(0, 0, 0, 0.55);
+            --ink: 0%;             /* how far interest colours are darkened when used as text */
 
             --bg: #0a0c0f;
             --panel: #111419;
@@ -58,6 +61,26 @@
             --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
+        /* Light theme: follows the system unless the visitor picked one with the toggle */
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) { color-scheme: light;
+            --bg: #f5f6f8; --panel: #ffffff; --panel-2: #eceef2;
+            --line: rgba(15, 23, 42, 0.10); --line-2: rgba(15, 23, 42, 0.22);
+            --text: #131720; --muted: #4a5464; --faint: #5f6b7c;
+            --accent: #4d7c0f; --live: #15803d; --warn: #b45309; --down: #b91c1c;
+            --priv: #6d28d9; --work: #c2410c;
+            --bar-bg: rgba(245, 246, 248, 0.88); --chip-bg: rgba(255, 255, 255, 0.7); --scrim: rgba(15, 23, 42, 0.35);
+            --ink: 45%; }
+        }
+        :root[data-theme="light"] { color-scheme: light;
+            --bg: #f5f6f8; --panel: #ffffff; --panel-2: #eceef2;
+            --line: rgba(15, 23, 42, 0.10); --line-2: rgba(15, 23, 42, 0.22);
+            --text: #131720; --muted: #4a5464; --faint: #5f6b7c;
+            --accent: #4d7c0f; --live: #15803d; --warn: #b45309; --down: #b91c1c;
+            --priv: #6d28d9; --work: #c2410c;
+            --bar-bg: rgba(245, 246, 248, 0.88); --chip-bg: rgba(255, 255, 255, 0.7); --scrim: rgba(15, 23, 42, 0.35);
+            --ink: 45%; }
+
         * { box-sizing: border-box; }
         body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
         body.locked { overflow: hidden; }
@@ -73,7 +96,7 @@
 
         /* ---------- Top bar ---------- */
 
-        .bar { border-bottom: 1px solid var(--line); background: rgba(10, 12, 15, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+        .bar { border-bottom: 1px solid var(--line); background: var(--bar-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
         .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 12px; }
         .logo { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; white-space: nowrap; }
         .logo b { color: var(--accent); }
@@ -142,8 +165,8 @@
         .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
         .st.live { color: var(--live); }
         .st.down { color: var(--down); }
-        .st.priv { color: #b39dff; }
-        .st.work { color: #fdba74; }
+        .st.priv { color: var(--priv); }
+        .st.work { color: var(--work); }
         .st.oss { color: var(--muted); }
         .st.warn { color: var(--warn); }
         .health { border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); border-radius: 8px; padding: 10px 12px; }
@@ -179,17 +202,21 @@
                 var(--panel-2); }
         .poster .pk { font-family: var(--mono); font-weight: 600; font-size: clamp(17px, 2.4vw, 26px); letter-spacing: 0.02em; line-height: 1.15; color: var(--c); text-transform: uppercase; }
         .poster .ps { display: flex; flex-wrap: wrap; gap: 6px; }
-        .poster .ps span { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 8px; background: rgba(10, 12, 15, 0.55); }
+        .poster .ps span { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 8px; background: var(--chip-bg); }
         .poster .pn { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
         .drawer .shot.text { aspect-ratio: auto; min-height: 150px; }
         .drawer .shot.text .poster { min-height: 150px; }
         .drawer .shot.text .poster .pk { font-size: 22px; }
 
+        .cat, .ghead .sub, .poster .pk, .drawer .top, .pr { color: color-mix(in srgb, var(--c) calc(100% - var(--ink)), #000); }
+        .theme { background: none; border: 1px solid var(--line-2); color: var(--muted); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-family: var(--mono); font-size: 11.5px; }
+        .theme:hover { color: var(--text); border-color: var(--accent); }
+
         .empty { grid-column: 1 / -1; color: var(--faint); text-align: center; padding: 40px 0; font-family: var(--mono); font-size: 13px; }
 
         /* ---------- Drawer ---------- */
 
-        .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 30; }
+        .scrim { position: fixed; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 30; }
         .scrim.on { opacity: 1; pointer-events: auto; }
         .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: var(--panel); border-left: 1px solid var(--line-2); z-index: 31; transform: translateX(100%); visibility: hidden; transition: transform 0.25s ease, visibility 0s 0.25s; overflow-y: auto; }
         .drawer.on { transform: none; visibility: visible; transition: transform 0.25s ease; }
@@ -267,7 +294,7 @@
     <div class="bar">
         <div class="wrap">
             <a class="logo" href="#">🔭 OBSERVATION <b>/</b> DECK</a>
-            <div class="sys" role="status"><span class="pulse" id="sysDot"></span><span class="txt" id="sysText">checking systems…</span></div>
+            <div class="sys"><span class="pulse" id="sysDot"></span><span class="txt" id="sysText" role="status">checking systems…</span><button class="theme" type="button" id="theme" aria-label="Colour theme">auto</button></div>
         </div>
     </div>
 
@@ -627,6 +654,26 @@
             if ($('sort').value === 'shuffle') reshuffle();   // picking Shuffle again deals a new order
             render();
         });
+
+        /* ---------- Theme: auto (system) -> light -> dark ---------- */
+
+        (() => {
+            const order = ['auto', 'light', 'dark'];
+            let saved = 'auto';
+            try { saved = localStorage.getItem('deck-theme') || 'auto'; } catch (e) { /* private window */ }
+            const apply = (t) => {
+                if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+                else document.documentElement.setAttribute('data-theme', t);
+                $('theme').textContent = t;
+                $('theme').setAttribute('aria-label', `Colour theme: ${t}. Click to change`);
+            };
+            apply(order.includes(saved) ? saved : 'auto');
+            $('theme').addEventListener('click', () => {
+                const next = order[(order.indexOf($('theme').textContent) + 1) % order.length];
+                try { localStorage.setItem('deck-theme', next); } catch (e) { /* still applies for this visit */ }
+                apply(next);
+            });
+        })();
 
         /* ---------- Boot ---------- */
 
