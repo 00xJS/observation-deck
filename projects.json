@@ -6,6 +6,7 @@
       {"value": "2,500+", "label": "contributions in the last year"}
     ],
     "links": {"github": "https://github.com/00xJS"},
+    "startHere": ["sr1-map-studio", "sr-coop", "chronoticker", "pogo-metrics"],
     "ignoreRepos": ["observation-deck"]
   },
   "constellations": [
@@ -701,12 +702,12 @@
       "repo": "POGO-Metrics",
       "started": "2026-08-02",
       "flagship": true,
-      "description": "Turn your official Niantic Pokémon GO data export into a private, in-browser dashboard of your trainer journey.",
+      "description": "Turn your official Pokémon GO data export into a private, in-browser dashboard of your trainer journey.",
       "stack": ["Vanilla JS", "In-browser parsing", "SVG"],
       "caseStudy": {
-        "why": "Niantic will email you every scrap of data Pokémon GO holds on you — as a pile of raw files nobody can read. POGO Metrics turns that export into a dashboard of your trainer journey, without the data ever leaving your browser.",
+        "why": "The game will email you every scrap of data Pokémon GO holds on you — as a pile of raw files nobody can read. POGO Metrics turns that export into a dashboard of your trainer journey, without the data ever leaving your browser.",
         "highlights": [
-          "Parses the official Niantic data export entirely client-side — nothing is uploaded",
+          "Parses the official Pokémon GO data export entirely client-side — nothing is uploaded",
           "Distills years of gameplay into charts you can actually explore",
           "Zero backend: static hosting, no accounts, no tracking"
         ],

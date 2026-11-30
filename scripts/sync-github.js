@@ -26,6 +26,26 @@ async function syncGithub() {
         archived: r.archived,
       };
       console.log(`  ${repo}: ★${r.stargazers_count}, pushed ${r.pushed_at}`);
+
+      // Pipeline health, my own repos only: the latest finished run of each workflow.
+      // A data refresh that has been failing for weeks shows up here, not on the site.
+      if (!repo.includes('/')) {
+        const runsRes = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/actions/runs?per_page=40&status=completed`, { headers });
+        if (runsRes.ok) {
+          const latest = new Map();
+          for (const run of (await runsRes.json()).workflow_runs || []) {
+            if (!latest.has(run.name)) latest.set(run.name, run);   // newest first
+          }
+          const failing = [...latest.values()]
+            .filter((run) => ['failure', 'timed_out', 'startup_failure'].includes(run.conclusion))
+            .map((run) => ({ name: run.name, url: run.html_url, at: run.updated_at }));
+          if (latest.size) out.repos[repo].workflows = { total: latest.size, failing };
+          if (failing.length) {
+            console.log(`    failing: ${failing.map((f) => f.name).join(', ')}`);
+            if (process.env.GITHUB_ACTIONS) console.log(`::warning title=${repo}::Failing workflow: ${failing.map((f) => f.name).join(', ')}`);
+          }
+        }
+      }
     } catch (err) {
       console.error(`  Error fetching ${repo}: ${err.message}`);
     }

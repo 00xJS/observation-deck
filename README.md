@@ -27,7 +27,9 @@ Everything I've built, on one board. The deck is a dashboard-style portfolio:
 - [`scripts/sync-github.js`](scripts/sync-github.js) writes [`github.json`](github.json) with stars and last-push dates for every `repo`, plus the contributions-in-the-last-year total for the KPI tile (the same number as the GitHub profile graph, private contributions included).
   - It also lists my public repos that have no card yet, under `untracked` in `github.json` and as a warning on the workflow run. Forks are skipped. Add a repo name to `profile.ignoreRepos` in `projects.json` to leave it off on purpose. Private repos aren't checked, because both outputs are public.
   - It needs a token for GraphQL; the Actions token is enough. Locally: `GITHUB_TOKEN=$(gh auth token) npm run github`.
-- A [weekly GitHub Action](.github/workflows/update-screenshots.yml) runs both scripts and commits the results, so the live badges and KPI tiles stay current.
+- A [GitHub Action](.github/workflows/update-screenshots.yml) runs both scripts every day and commits the results, so the live badges and KPI tiles stay current. Screenshots are refreshed on Mondays only.
+- The daily run also records what each site logs to the console (script errors, failed requests) and the latest result of every workflow in my own repos. A project with either problem is marked "needs a look" on its tile, with the details in its drawer.
+- `profile.startHere` in `projects.json` lists up to four project ids shown in the "Start here" row.
 - `index.html` renders everything with no build step. Projects without a screenshot get a text card showing the kind of work and its stack, in their interest's colour. The design is dark-only (`color-scheme: dark`).
 - Every project has a shareable link, `/#p-<id>`, that opens its drawer.
 

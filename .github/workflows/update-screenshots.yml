@@ -2,7 +2,8 @@ name: Update Screenshots
 
 on:
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 6 * * 1'        # Monday: checks and fresh screenshots
+    - cron: '0 6 * * 0,2-6'    # every other day: checks only
   workflow_dispatch:
 
 jobs:
@@ -18,8 +19,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Capture screenshots
+      - name: Check sites (and capture screenshots on the weekly run)
         run: npm run screenshots
+        env:
+          CAPTURE: ${{ github.event.schedule == '0 6 * * 0,2-6' && '0' || '1' }}
 
       - name: Sync repo stats
         run: npm run github

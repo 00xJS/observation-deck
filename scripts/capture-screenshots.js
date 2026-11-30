@@ -9,6 +9,15 @@ const IMAGES_DIR = path.join(ROOT, 'images');
 const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'projects.json'), 'utf8'))
   .projects.filter((p) => p.url);
 
+// CAPTURE=0 runs the liveness and error checks only and leaves the images alone
+// (the daily run); anything else also refreshes the screenshots (the weekly run).
+const CAPTURE = process.env.CAPTURE !== '0';
+
+// Requests a page may fail without it being a fault of the site: analytics, and the
+// free price API both Bitcoin pages fall back from when it rate-limits.
+const IGNORE = [/google-analytics|googletagmanager|plausible|netlify-rum/i, /favicon\.ico/i];
+const noisy = (text) => IGNORE.some((re) => re.test(text));
+
 async function captureScreenshots() {
   const browser = await puppeteer.launch({
     headless: 'new',
@@ -28,6 +37,18 @@ async function captureScreenshots() {
     // and on GitHub Actions, and guards any future project that ships a light theme.
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
 
+    // What a visitor's console would show: script errors and failed requests
+    const issues = new Set();
+    const note = (text) => { if (!noisy(text) && issues.size < 6) issues.add(text.slice(0, 160)); };
+    page.on('pageerror', (err) => note(`script error: ${err.message}`));
+    page.on('requestfailed', (req) => {
+      const why = req.failure() ? req.failure().errorText : 'failed';
+      if (!/ERR_ABORTED/.test(why)) note(`request failed: ${new URL(req.url()).host} (${why})`);
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) note(`HTTP ${res.status()}: ${new URL(res.url()).host}${new URL(res.url()).pathname}`);
+    });
+
     try {
       console.log(`Capturing: ${project.id} (${project.url})`);
       const started = Date.now();
@@ -39,7 +60,7 @@ async function captureScreenshots() {
       await new Promise((r) => setTimeout(r, 2000));
 
       const outputPath = path.join(IMAGES_DIR, `${project.id}.webp`);
-      if (!project.image) {
+      if (!project.image && CAPTURE) {
         await page.screenshot({ path: outputPath, type: 'webp', quality: 78, fullPage: false });
       }
 
@@ -48,7 +69,9 @@ async function captureScreenshots() {
         httpStatus: response ? response.status() : null,
         responseMs,
         capturedAt: new Date().toISOString(),
+        issues: [...issues],
       };
+      if (issues.size) console.log(`  ${issues.size} issue(s): ${[...issues].join(' | ')}`);
       console.log(`  ${project.image ? 'Checked' : 'Saved: ' + outputPath} (${status.projects[project.id].httpStatus}, ${responseMs}ms)`);
     } catch (err) {
       console.error(`  Error capturing ${project.id}: ${err.message}`);
