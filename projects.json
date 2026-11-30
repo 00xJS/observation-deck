@@ -3,9 +3,14 @@
     "name": "JS",
     "handle": "00xJS",
     "stats": [
-      {"value": "2,500+", "label": "contributions in the last year"}
+      {
+        "value": "2,500+",
+        "label": "contributions in the last year"
+      }
     ],
-    "links": {"github": "https://github.com/00xJS"},
+    "links": {
+      "github": "https://github.com/00xJS"
+    },
     "startHere": ["sr1-map-studio", "sr-coop", "chronoticker", "pogo-metrics"],
     "ignoreRepos": ["observation-deck"]
   },
@@ -16,13 +21,6 @@
       "subtitle": "The day job",
       "color": "#f2a65a",
       "blurb": "The day job: automations, analyses, maps and data audits that keep a food bank's partner network accurate, so food gets to the people who need it."
-    },
-    {
-      "id": "stilwater",
-      "name": "Saints Row Modding",
-      "subtitle": "Reverse engineering & mods",
-      "color": "#c79bff",
-      "blurb": "The Saints Row (2006) engine, reverse-engineered into 48 research reports — then a map editor, a character creator, mods and a Mac port. The cheat menu and save editor now reach Saints Row 2 and the 2022 reboot too."
     },
     {
       "id": "upstream",
@@ -39,25 +37,32 @@
       "blurb": "Questions about money answered with real history instead of hunches."
     },
     {
-      "id": "trainer",
-      "name": "Pokémon GO",
-      "subtitle": "Community & data",
-      "color": "#5ec8ff",
-      "blurb": "Running a local Pokémon GO community turned into data projects: dashboards, maps, generators and a Discord relay."
-    },
-    {
       "id": "apps",
       "name": "Apps",
       "subtitle": "iPhone & web apps",
       "color": "#ff7eb6",
-      "blurb": "Full apps that run on an iPhone: a household planner that AI assistants can help run, and a 4X strategy game against 249 AI commanders."
+      "blurb": "Full apps and games for iPhone, Android, Mac and the web: a household planner that AI assistants can help run, a 4X strategy game against 249 AI commanders, a cribbage teacher and a hub that puts one screen on every TV in the house."
     },
     {
       "id": "tools",
       "name": "Tools & Experiments",
       "subtitle": "Utilities, ports & hacks",
       "color": "#6ee7a8",
-      "blurb": "Small tools and deep dives: remote control between a PC, a Mac and an iPhone, an image combiner, a browser extension, old games ported to Apple Silicon, a PSP audio streamer and an early data notebook."
+      "blurb": "Small tools and deep dives: remote control between a PC, a Mac and an iPhone, an image combiner, a browser extension, old games ported to Apple Silicon, a PSP audio streamer, a Discord activity dashboard, a playlist sorter and an early data notebook."
+    },
+    {
+      "id": "stilwater",
+      "name": "Saints Row Modding",
+      "subtitle": "Reverse engineering & mods",
+      "color": "#c79bff",
+      "blurb": "The Saints Row (2006) engine, reverse-engineered into 48 research reports — then a map editor, a character creator, mods and a Mac port. The cheat menu and save editor now reach Saints Row 2 and the 2022 reboot too."
+    },
+    {
+      "id": "trainer",
+      "name": "Pokémon GO",
+      "subtitle": "Community & data",
+      "color": "#5ec8ff",
+      "blurb": "Running a local Pokémon GO community turned into data projects: dashboards, maps, generators and a Discord relay."
     }
   ],
   "projects": [
@@ -322,11 +327,7 @@
       "repo": "SR5-Save-Editor",
       "started": "2026-11-02",
       "description": "Save editor for Saints Row (2022) on Windows: cash, weapons, garage, character, unlocks and missions, with a backup made every time you save.",
-      "stack": [
-        "C#",
-        "Windows",
-        "Save format"
-      ],
+      "stack": ["C#", "Windows", "Save format"],
       "caseStudy": {
         "why": "The reboot's save holds far more than its menus let you change. This opens all of it, using the game's own names and limits.",
         "highlights": [
@@ -364,11 +365,7 @@
       "repo": "SR2-Tweak-Menu",
       "started": "2026-10-23",
       "description": "The SR Tweak Menu running in Saints Row 2 on PC: the same menu and layout files, unchanged, over rows built for SR2. An early preview.",
-      "stack": [
-        "Lua",
-        "C++",
-        "Steam + GOG"
-      ],
+      "stack": ["Lua", "C++", "Steam + GOG"],
       "caseStudy": {
         "why": "The menu was written for Saints Row 1. If it was built well, a second game should only need new rows underneath.",
         "highlights": [
@@ -388,11 +385,7 @@
       "image": "images/sr5-tweak-menu.webp",
       "started": "2026-10-29",
       "description": "An in-game cheat menu for Saints Row (2022) on PC: the SR Tweak Menu idea brought to the reboot, on keyboard or controller. Work in progress.",
-      "stack": [
-        "C",
-        "DirectX 12",
-        "Keyboard + controller"
-      ],
+      "stack": ["C", "DirectX 12", "Keyboard + controller"],
       "caseStudy": {
         "why": "The 2022 reboot is a different engine from the 2006 game. This is the same menu idea, rebuilt for it.",
         "highlights": [
@@ -434,7 +427,11 @@
       "stack": ["Lua", "INI settings"],
       "caseStudy": {
         "why": "The game's party list already held ten followers; the game just never let you fill it.",
-        "highlights": ["Keeps the game's own progression, just with a higher cap", "HUD shows all ten follower heads", "Experimental entourage mode for up to 30"]
+        "highlights": [
+          "Keeps the game's own progression, just with a higher cap",
+          "HUD shows all ten follower heads",
+          "Experimental entourage mode for up to 30"
+        ]
       }
     },
     {
@@ -456,6 +453,24 @@
       }
     },
     {
+      "id": "sr-research",
+      "name": "Saints Row Engine Research",
+      "constellation": "stilwater",
+      "kind": "Research notes",
+      "private": true,
+      "started": "2026-10-13",
+      "description": "The research behind the mods: notes, address tables and reports on how the Saints Row (2006) engine works, shared by every mod project.",
+      "stack": ["Python", "PowerPC assembly", "Lua"],
+      "caseStudy": {
+        "why": "Every mod needs the same facts about the engine. Keeping them in one place means each discovery is made once.",
+        "highlights": [
+          "Reports by topic: the cheat system, the debug console and its 952 variables, vehicles, the camera, the game’s own Lua scripts and its 643 functions",
+          "Helper scripts and lists pulled from the game: console variables, script functions, character and animation names",
+          "Kept private because it is built from the game’s own code; no game data is stored in it"
+        ]
+      }
+    },
+    {
       "id": "sr-coop",
       "name": "Saints Reborn Co-op",
       "constellation": "upstream",
@@ -469,10 +484,32 @@
       "caseStudy": {
         "about": "Saints Reborn is an unofficial Windows port of the original Saints Row, a 2006 open-world crime game that only ever came out on Xbox 360. The game's code is recompiled to run as a normal PC program, not an emulator, and players build it from their own disc. Co-op is a mod on top that lets friends play it together.",
         "highlights": [
-          {"text": "Built the shared world: up to 8 players in one city, with a network protocol that turns away mismatched game versions when someone joins", "links": ["https://github.com/whompay/SaintsReborn/pull/38", "https://github.com/whompay/SaintsReborn/pull/56"]},
-          {"text": "Fixed players who joined a game getting stuck on a black loading screen after a story mission's opening cutscene, so missions now play through for everyone", "links": ["https://github.com/whompay/SaintsReborn/pull/41"]},
-          {"text": "Fixed whole-game freezes in busy sessions at shops and in fights, by tracing them through the game's disassembly to two deadlocks in how it draws character shadows and clothing", "links": ["https://github.com/whompay/SaintsReborn/pull/39", "https://github.com/whompay/SaintsReborn/pull/42"]},
-          {"text": "Fixed the pause menu's Achievements option locking the menu up for the rest of the session", "links": ["https://github.com/whompay/SaintsReborn/pull/55"]},
+          {
+            "text": "Built the shared world: up to 8 players in one city, with a network protocol that turns away mismatched game versions when someone joins",
+            "links": [
+              "https://github.com/whompay/SaintsReborn/pull/38",
+              "https://github.com/whompay/SaintsReborn/pull/56"
+            ]
+          },
+          {
+            "text": "Fixed players who joined a game getting stuck on a black loading screen after a story mission's opening cutscene, so missions now play through for everyone",
+            "links": [
+              "https://github.com/whompay/SaintsReborn/pull/41"
+            ]
+          },
+          {
+            "text": "Fixed whole-game freezes in busy sessions at shops and in fights, by tracing them through the game's disassembly to two deadlocks in how it draws character shadows and clothing",
+            "links": [
+              "https://github.com/whompay/SaintsReborn/pull/39",
+              "https://github.com/whompay/SaintsReborn/pull/42"
+            ]
+          },
+          {
+            "text": "Fixed the pause menu's Achievements option locking the menu up for the rest of the session",
+            "links": [
+              "https://github.com/whompay/SaintsReborn/pull/55"
+            ]
+          },
           "Six pull requests merged, about 36,800 lines added"
         ]
       }
@@ -490,11 +527,38 @@
       "caseStudy": {
         "about": "PhotoCraft is a free, open-source photo editor built from scratch in Rust, a clean-room take on Photoshop. It has layers, masks, adjustment layers, type, brushes and real PSD files, and it runs offline. With over 77,000 stars, it's one of the most-followed creative apps on GitHub. It's part of ArtCraft, a suite of open-source creative apps.",
         "highlights": [
-          {"text": "Crash when the GPU disappears (for example, after a driver reset): it now saves unsaved work for recovery and closes cleanly", "links": ["https://github.com/storytold/photocraft/pull/6464"]},
-          {"text": "Slow start-up on Windows DX12: building the GPU pipelines in parallel cut start-up from 13.2 s to 7.3 s", "links": ["https://github.com/storytold/photocraft/pull/8118"]},
-          {"text": "Corrupted canvas on AMD graphics cards using Vulkan: small image levels are now redrawn whole after an edit", "links": ["https://github.com/storytold/photocraft/pull/6438"]},
-          {"text": "Retry GPU after an error now rebuilds the canvas without restarting the app", "links": ["https://github.com/storytold/photocraft/pull/6897"]},
-          {"text": "Smaller fixes: custom shortcuts on Page Up/Page Down work again, an Export As preset survives a damaged preset file, and a broken build", "links": ["https://github.com/storytold/photocraft/pull/6912", "https://github.com/storytold/photocraft/pull/7576", "https://github.com/storytold/photocraft/pull/6906"]}
+          {
+            "text": "Crash when the GPU disappears (for example, after a driver reset): it now saves unsaved work for recovery and closes cleanly",
+            "links": [
+              "https://github.com/storytold/photocraft/pull/6464"
+            ]
+          },
+          {
+            "text": "Slow start-up on Windows DX12: building the GPU pipelines in parallel cut start-up from 13.2 s to 7.3 s",
+            "links": [
+              "https://github.com/storytold/photocraft/pull/8118"
+            ]
+          },
+          {
+            "text": "Corrupted canvas on AMD graphics cards using Vulkan: small image levels are now redrawn whole after an edit",
+            "links": [
+              "https://github.com/storytold/photocraft/pull/6438"
+            ]
+          },
+          {
+            "text": "Retry GPU after an error now rebuilds the canvas without restarting the app",
+            "links": [
+              "https://github.com/storytold/photocraft/pull/6897"
+            ]
+          },
+          {
+            "text": "Smaller fixes: custom shortcuts on Page Up/Page Down work again, an Export As preset survives a damaged preset file, and a broken build",
+            "links": [
+              "https://github.com/storytold/photocraft/pull/6912",
+              "https://github.com/storytold/photocraft/pull/7576",
+              "https://github.com/storytold/photocraft/pull/6906"
+            ]
+          }
         ]
       }
     },
@@ -510,11 +574,37 @@
       "caseStudy": {
         "about": "FilmCraft is a free, open-source video editor built from scratch in Rust, for editing, color and sound in the style of Premiere Pro. You cut clips on a timeline, grade color, add effects and export finished video, on Mac, Windows, Linux or in the browser. Scripts and AI assistants can drive it through an automation API.",
         "highlights": [
-          {"text": "Color grading: lifting the shadows turned near-black areas into blue specks — fixed", "links": ["https://github.com/storytold/filmcraft/pull/2153"]},
-          {"text": "Timeline: moving a clip that was selected twice left one clip on two tracks; the move is now refused", "links": ["https://github.com/storytold/filmcraft/pull/2132"]},
-          {"text": "Automation API: applying an effect or starting an export now reports back what happened and where to follow the export", "links": ["https://github.com/storytold/filmcraft/pull/1841", "https://github.com/storytold/filmcraft/pull/2125"]},
-          {"text": "Automation API: a command run by a script no longer opens a settings dialog that the script can neither see nor close", "links": ["https://github.com/storytold/filmcraft/pull/1854"]},
-          {"text": "Workspace: the panel layout in use when the app closes now comes back at the next launch, saved or not", "links": ["https://github.com/storytold/filmcraft/pull/2425"]}
+          {
+            "text": "Color grading: lifting the shadows turned near-black areas into blue specks — fixed",
+            "links": [
+              "https://github.com/storytold/filmcraft/pull/2153"
+            ]
+          },
+          {
+            "text": "Timeline: moving a clip that was selected twice left one clip on two tracks; the move is now refused",
+            "links": [
+              "https://github.com/storytold/filmcraft/pull/2132"
+            ]
+          },
+          {
+            "text": "Automation API: applying an effect or starting an export now reports back what happened and where to follow the export",
+            "links": [
+              "https://github.com/storytold/filmcraft/pull/1841",
+              "https://github.com/storytold/filmcraft/pull/2125"
+            ]
+          },
+          {
+            "text": "Automation API: a command run by a script no longer opens a settings dialog that the script can neither see nor close",
+            "links": [
+              "https://github.com/storytold/filmcraft/pull/1854"
+            ]
+          },
+          {
+            "text": "Workspace: the panel layout in use when the app closes now comes back at the next launch, saved or not",
+            "links": [
+              "https://github.com/storytold/filmcraft/pull/2425"
+            ]
+          }
         ]
       }
     },
@@ -530,9 +620,24 @@
       "caseStudy": {
         "about": "VectorCraft is a free, open-source vector illustration app built from scratch in Rust, in the style of Illustrator. Designers use it for logos, illustrations and print work that scales to any size, then export to PDF and SVG. It runs on Mac, Windows, Linux and in the browser.",
         "highlights": [
-          {"text": "PDF export: the Press Quality preset now converts colors to the document's CMYK while keeping their exact values for print", "links": ["https://github.com/storytold/vectorcraft/pull/3012"]},
-          {"text": "PDF import: tells you when invisible text in the file was left out, instead of dropping it silently", "links": ["https://github.com/storytold/vectorcraft/pull/2988"]},
-          {"text": "Copy and paste: copying artwork with a large image no longer dumps its whole SVG code onto the clipboard as text", "links": ["https://github.com/storytold/vectorcraft/pull/2575"]}
+          {
+            "text": "PDF export: the Press Quality preset now converts colors to the document's CMYK while keeping their exact values for print",
+            "links": [
+              "https://github.com/storytold/vectorcraft/pull/3012"
+            ]
+          },
+          {
+            "text": "PDF import: tells you when invisible text in the file was left out, instead of dropping it silently",
+            "links": [
+              "https://github.com/storytold/vectorcraft/pull/2988"
+            ]
+          },
+          {
+            "text": "Copy and paste: copying artwork with a large image no longer dumps its whole SVG code onto the clipboard as text",
+            "links": [
+              "https://github.com/storytold/vectorcraft/pull/2575"
+            ]
+          }
         ]
       }
     },
@@ -548,9 +653,24 @@
       "caseStudy": {
         "about": "EffectCraft is a free, open-source motion graphics and visual effects studio built from scratch in Rust, in the style of After Effects. It layers footage, keyframed animation, 3D cameras and over 300 effects into finished shots, with effects rendered on the GPU.",
         "highlights": [
-          {"text": "The Posterize and CC Grid Wipe effects looked different on AMD and Intel graphics cards than on the CPU; they now match", "links": ["https://github.com/storytold/effectcraft/pull/1836"]},
-          {"text": "Effects' GPU code is now built the first time each effect is used, one family at a time, instead of all at once", "links": ["https://github.com/storytold/effectcraft/pull/1705"]},
-          {"text": "On Linux, the GPU memory limit is sized from the card's actual video memory", "links": ["https://github.com/storytold/effectcraft/pull/1706"]}
+          {
+            "text": "The Posterize and CC Grid Wipe effects looked different on AMD and Intel graphics cards than on the CPU; they now match",
+            "links": [
+              "https://github.com/storytold/effectcraft/pull/1836"
+            ]
+          },
+          {
+            "text": "Effects' GPU code is now built the first time each effect is used, one family at a time, instead of all at once",
+            "links": [
+              "https://github.com/storytold/effectcraft/pull/1705"
+            ]
+          },
+          {
+            "text": "On Linux, the GPU memory limit is sized from the card's actual video memory",
+            "links": [
+              "https://github.com/storytold/effectcraft/pull/1706"
+            ]
+          }
         ]
       }
     },
@@ -566,9 +686,25 @@
       "caseStudy": {
         "about": "Craft Anything studies how a website, app or game works, then has an AI coding agent build your own version from scratch. It checks the result against the original and keeps refining it. It's the clean-room engine behind the ArtCraft suite.",
         "highlights": [
-          {"text": "Windows: when the app can't draw at start-up, the next start falls back to Microsoft's WARP software renderer and opens", "links": ["https://github.com/storytold/craft-anything/pull/911", "https://github.com/storytold/craft-anything/pull/1071"]},
-          {"text": "A hand-off that ends just before the app is closed now reports its exit, with a Windows test that waits for the launcher", "links": ["https://github.com/storytold/craft-anything/pull/910"]},
-          {"text": "Measured how much idle CPU AMD's Radeon driver uses, and kept the project's notes to exactly the setup that was tested", "links": ["https://github.com/storytold/craft-anything/pull/1072"]}
+          {
+            "text": "Windows: when the app can't draw at start-up, the next start falls back to Microsoft's WARP software renderer and opens",
+            "links": [
+              "https://github.com/storytold/craft-anything/pull/911",
+              "https://github.com/storytold/craft-anything/pull/1071"
+            ]
+          },
+          {
+            "text": "A hand-off that ends just before the app is closed now reports its exit, with a Windows test that waits for the launcher",
+            "links": [
+              "https://github.com/storytold/craft-anything/pull/910"
+            ]
+          },
+          {
+            "text": "Measured how much idle CPU AMD's Radeon driver uses, and kept the project's notes to exactly the setup that was tested",
+            "links": [
+              "https://github.com/storytold/craft-anything/pull/1072"
+            ]
+          }
         ]
       }
     },
@@ -838,6 +974,45 @@
       }
     },
     {
+      "id": "cribbage-cavalier",
+      "name": "Cribbage Cavalier",
+      "constellation": "apps",
+      "kind": "iPhone game",
+      "private": true,
+      "started": "2026-11-18",
+      "description": "An iPhone app that teaches cribbage and lets you play it against a computer opponent, Sir John.",
+      "stack": ["Swift", "SwiftUI", "iOS"],
+      "caseStudy": {
+        "why": "Cribbage is easy to play badly and hard to learn from a rule sheet. This teaches it in short lessons, then coaches you through real games.",
+        "highlights": [
+          "A full game to 121 against Sir John at three difficulty levels, or pass-and-play for two on one phone",
+          "Thirteen short lessons, a counting drill, a pegging drill and a daily discard puzzle that is the same for everyone",
+          "Hints for discards and pegging, and an after-game review of your costliest decisions",
+          "Count your own hand by tapping the cards that score together; with muggins on, missed points go to your opponent"
+        ]
+      },
+      "image": "images/cribbage-cavalier.webp",
+      "imageFit": "portrait"
+    },
+    {
+      "id": "multi-play",
+      "name": "Multi-Play",
+      "constellation": "apps",
+      "kind": "Mac app",
+      "private": true,
+      "started": "2026-11-07",
+      "description": "Show one screen in every room: a Mac hub streams your screen to every smart TV in the house, with nothing to install on most TVs.",
+      "stack": ["Swift", "SwiftUI", "HLS", "Roku", "DLNA"],
+      "caseStudy": {
+        "why": "Putting the same game or video on every TV in the house normally means extra boxes or one brand of TV. Multi-Play needs only a Mac and each TV’s web browser.",
+        "highlights": [
+          "Each TV opens a web page; Roku and older DLNA TVs without a browser are found on the network and set up from the hub",
+          "Every room is kept on the same moment of the stream, with a per-room timing fix for each TV’s own delay",
+          "An iPhone remote shows which rooms are watching and helps line them up"
+        ]
+      }
+    },
+    {
       "id": "remotejoy-audio",
       "name": "RemoteJoy Audio",
       "constellation": "tools",
@@ -865,18 +1040,49 @@
       "private": true,
       "started": "2026-10-31",
       "description": "See and control a Windows PC and a Mac from each other and from an iPhone, with no account or cloud service.",
-      "stack": [
-        "Electron",
-        "WebSockets",
-        "iOS",
-        "WireGuard"
-      ],
+      "stack": ["Electron", "WebSockets", "iOS", "WireGuard"],
       "caseStudy": {
         "why": "Remote-control apps usually send your screen through someone else's account and servers. GlassBridge connects your own devices directly.",
         "highlights": [
           "On the PC or Mac, one window shows both screens side by side; click one to control it",
           "On the iPhone: trackpad or tap-where-you-touch modes, a key bar and clipboard sync",
           "Away from home it uses a WireGuard tunnel you run yourself"
+        ]
+      }
+    },
+    {
+      "id": "cord-insight",
+      "name": "Cord-Insight",
+      "constellation": "tools",
+      "kind": "Discord dashboard",
+      "private": true,
+      "started": "2026-10-06",
+      "description": "A private Discord activity tracker: a bot records who did what, when and where, and a password-protected dashboard shows who participates and who has gone quiet. No message text is stored.",
+      "stack": ["Python", "FastAPI", "SQLite", "Discord"],
+      "caseStudy": {
+        "why": "Running a community server, it is hard to tell who is active, who is drifting away and who never showed up at all.",
+        "highlights": [
+          "Records messages, reactions, voice time and joins or leaves, never the text of a message",
+          "A history import that can be stopped and resumed while the bot keeps running",
+          "Bot and dashboard run as one process behind a single admin login"
+        ]
+      }
+    },
+    {
+      "id": "fm-playlist-bot",
+      "name": "FM Playlist Bot",
+      "constellation": "tools",
+      "kind": "Python tool",
+      "private": true,
+      "started": "2026-11-26",
+      "description": "Indexes an Apple Music playlist into a spreadsheet and flags the songs that belong in a different playlist.",
+      "stack": ["Python", "Excel", "Apple Music"],
+      "caseStudy": {
+        "why": "Rock and alternative songs had drifted into a hip-hop playlist over the years, and Apple Music for Windows has no playlist export or scripting.",
+        "highlights": [
+          "Reads the Apple Music app’s own library file directly and never writes to it",
+          "Gives every song a verdict: move, review or keep",
+          "Writes a five-sheet workbook: summary, songs to move, songs to review and both playlists in full"
         ]
       }
     },
