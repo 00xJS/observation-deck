@@ -1,102 +1,108 @@
 {
-  "generatedAt": "2026-12-03T06:43:36.439Z",
+  "generatedAt": "2026-12-04T14:34:04.903Z",
   "projects": {
     "sr1-map-studio": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 666,
-      "capturedAt": "2026-12-03T06:43:39.166Z",
+      "responseMs": 1019,
+      "capturedAt": "2026-12-04T14:34:07.967Z",
       "issues": []
     },
     "sr1-creator": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 758,
-      "capturedAt": "2026-12-03T06:43:41.992Z",
+      "responseMs": 979,
+      "capturedAt": "2026-12-04T14:34:11.512Z",
       "issues": []
     },
     "chronoticker": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1542,
-      "capturedAt": "2026-12-03T06:43:45.589Z",
+      "responseMs": 2493,
+      "capturedAt": "2026-12-04T14:34:16.048Z",
       "issues": []
     },
     "blockwatch": {
-      "up": false,
-      "httpStatus": null,
-      "responseMs": null,
-      "capturedAt": "2026-12-03T06:44:15.656Z",
-      "error": "Navigation timeout of 30000 ms exceeded"
+      "up": true,
+      "httpStatus": 200,
+      "responseMs": 7873,
+      "capturedAt": "2026-12-04T14:34:25.960Z",
+      "issues": [
+        "HTTP 429: api.coingecko.com/api/v3/coins/bitcoin"
+      ]
     },
     "cashflow-comp": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1389,
-      "capturedAt": "2026-12-03T06:44:19.111Z",
+      "responseMs": 1729,
+      "capturedAt": "2026-12-04T14:34:29.734Z",
       "issues": []
     },
     "project401k": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1288,
-      "capturedAt": "2026-12-03T06:44:22.451Z",
+      "responseMs": 1651,
+      "capturedAt": "2026-12-04T14:34:33.426Z",
       "issues": []
     },
     "calculat-bur": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1377,
-      "capturedAt": "2026-12-03T06:44:25.884Z",
-      "issues": []
+      "responseMs": 1295,
+      "capturedAt": "2026-12-04T14:34:36.758Z",
+      "issues": [
+        "HTTP 429: api.coingecko.com/api/v3/coins/markets"
+      ]
     },
     "dca": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1326,
-      "capturedAt": "2026-12-03T06:44:29.270Z",
+      "responseMs": 1465,
+      "capturedAt": "2026-12-04T14:34:40.266Z",
       "issues": []
     },
     "pogo-metrics": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1474,
-      "capturedAt": "2026-12-03T06:44:32.799Z",
+      "responseMs": 1844,
+      "capturedAt": "2026-12-04T14:34:44.146Z",
       "issues": []
     },
     "trainer-model": {
       "up": true,
-      "httpStatus": 200,
-      "responseMs": 2004,
-      "capturedAt": "2026-12-03T06:44:36.860Z",
+      "httpStatus": 304,
+      "responseMs": 1620,
+      "capturedAt": "2026-12-04T14:34:47.813Z",
       "issues": []
     },
     "silph-relay": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1304,
-      "capturedAt": "2026-12-03T06:44:40.217Z",
-      "issues": []
+      "responseMs": 1533,
+      "capturedAt": "2026-12-04T14:34:51.386Z",
+      "issues": [
+        "HTTP 403: api.github.com/repos/00xJS/silph-relay/actions/workflows/pipeline.yml/runs"
+      ]
     },
     "degen": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1484,
-      "capturedAt": "2026-12-03T06:44:43.750Z",
+      "responseMs": 1928,
+      "capturedAt": "2026-12-04T14:34:55.358Z",
       "issues": []
     },
     "mickeys": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1398,
-      "capturedAt": "2026-12-03T06:44:47.202Z",
+      "responseMs": 1530,
+      "capturedAt": "2026-12-04T14:34:58.931Z",
       "issues": []
     },
     "icombo": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1326,
-      "capturedAt": "2026-12-03T06:44:50.590Z",
+      "responseMs": 1475,
+      "capturedAt": "2026-12-04T14:35:02.458Z",
       "issues": []
     }
   }
