@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:26:13.057Z",
+  "generatedAt": "2026-12-06T15:28:38.621Z",
   "repos": {
     "sr1-map-studio-web": {
       "stars": 0,
@@ -22,12 +22,6 @@
         "total": 1,
         "failing": []
       }
-    },
-    "SR5-Save-Editor": {
-      "stars": 0,
-      "pushedAt": "2026-11-30T00:33:58Z",
-      "language": "C#",
-      "archived": false
     },
     "SR-Tweak-Menu": {
       "stars": 0,
@@ -72,38 +66,38 @@
       "archived": false
     },
     "storytold/photocraft": {
-      "stars": 83105,
-      "pushedAt": "2026-12-05T15:22:48Z",
+      "stars": 83287,
+      "pushedAt": "2026-12-06T15:25:10Z",
       "language": "Rust",
       "archived": false
     },
     "storytold/filmcraft": {
-      "stars": 19504,
-      "pushedAt": "2026-12-05T11:09:18Z",
+      "stars": 19556,
+      "pushedAt": "2026-12-06T14:26:43Z",
       "language": "Rust",
       "archived": false
     },
     "storytold/vectorcraft": {
-      "stars": 12339,
-      "pushedAt": "2026-12-05T15:14:44Z",
+      "stars": 12368,
+      "pushedAt": "2026-12-06T14:24:02Z",
       "language": "Rust",
       "archived": false
     },
     "storytold/effectcraft": {
-      "stars": 9570,
-      "pushedAt": "2026-12-05T11:05:54Z",
+      "stars": 9597,
+      "pushedAt": "2026-12-06T15:16:53Z",
       "language": "Rust",
       "archived": false
     },
     "storytold/craft-anything": {
-      "stars": 48968,
-      "pushedAt": "2026-12-05T08:03:36Z",
+      "stars": 49463,
+      "pushedAt": "2026-12-06T14:18:42Z",
       "language": "Rust",
       "archived": false
     },
     "Chronoticker": {
       "stars": 0,
-      "pushedAt": "2026-12-05T10:17:35Z",
+      "pushedAt": "2026-12-06T12:26:56Z",
       "language": "JavaScript",
       "archived": false,
       "workflows": {
@@ -141,7 +135,7 @@
     },
     "dca-analysis": {
       "stars": 0,
-      "pushedAt": "2026-12-04T16:37:01Z",
+      "pushedAt": "2026-12-05T16:46:22Z",
       "language": "HTML",
       "archived": false,
       "workflows": {
@@ -167,7 +161,7 @@
     },
     "silph-relay": {
       "stars": 1,
-      "pushedAt": "2026-12-05T13:00:51Z",
+      "pushedAt": "2026-12-06T15:11:52Z",
       "language": "Python",
       "archived": false,
       "workflows": {
@@ -233,7 +227,7 @@
     }
   },
   "contributions": {
-    "total": 3777
+    "total": 3782
   },
   "untracked": [
     {
