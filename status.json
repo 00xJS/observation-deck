@@ -1,108 +1,102 @@
 {
-  "generatedAt": "2026-12-09T20:20:05.832Z",
+  "generatedAt": "2026-12-10T22:14:13.655Z",
   "projects": {
     "sr1-map-studio": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 952,
-      "capturedAt": "2026-12-09T20:20:08.832Z",
+      "responseMs": 788,
+      "capturedAt": "2026-12-10T22:14:16.507Z",
       "issues": []
     },
     "sr1-creator": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 974,
-      "capturedAt": "2026-12-09T20:20:11.863Z",
+      "responseMs": 1416,
+      "capturedAt": "2026-12-10T22:14:19.992Z",
       "issues": []
     },
     "chronoticker": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 2479,
-      "capturedAt": "2026-12-09T20:20:16.382Z",
+      "responseMs": 2948,
+      "capturedAt": "2026-12-10T22:14:24.994Z",
       "issues": []
     },
     "blockwatch": {
-      "up": true,
-      "httpStatus": 200,
-      "responseMs": 2058,
-      "capturedAt": "2026-12-09T20:20:20.476Z",
-      "issues": [
-        "HTTP 429: api.coingecko.com/api/v3/simple/price"
-      ]
+      "up": false,
+      "httpStatus": null,
+      "responseMs": null,
+      "capturedAt": "2026-12-10T22:14:55.059Z",
+      "error": "Navigation timeout of 30000 ms exceeded"
     },
     "cashflow-comp": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1673,
-      "capturedAt": "2026-12-09T20:20:24.192Z",
+      "responseMs": 1935,
+      "capturedAt": "2026-12-10T22:14:59.062Z",
       "issues": []
     },
     "project401k": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1477,
-      "capturedAt": "2026-12-09T20:20:27.710Z",
+      "responseMs": 1390,
+      "capturedAt": "2026-12-10T22:15:02.504Z",
       "issues": []
     },
     "calculat-bur": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1244,
-      "capturedAt": "2026-12-09T20:20:30.992Z",
-      "issues": [
-        "HTTP 429: api.coingecko.com/api/v3/coins/markets"
-      ]
+      "responseMs": 7979,
+      "capturedAt": "2026-12-10T22:15:12.538Z",
+      "issues": []
     },
     "dca": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1452,
-      "capturedAt": "2026-12-09T20:20:34.492Z",
+      "responseMs": 1620,
+      "capturedAt": "2026-12-10T22:15:16.221Z",
       "issues": []
     },
     "pogo-metrics": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1899,
-      "capturedAt": "2026-12-09T20:20:38.431Z",
+      "responseMs": 2419,
+      "capturedAt": "2026-12-10T22:15:20.699Z",
       "issues": []
     },
     "trainer-model": {
       "up": true,
       "httpStatus": 304,
-      "responseMs": 2002,
-      "capturedAt": "2026-12-09T20:20:42.486Z",
+      "responseMs": 1833,
+      "capturedAt": "2026-12-10T22:15:24.595Z",
       "issues": []
     },
     "silph-relay": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1562,
-      "capturedAt": "2026-12-09T20:20:46.092Z",
-      "issues": [
-        "HTTP 403: api.github.com/repos/00xJS/silph-relay/actions/workflows/pipeline.yml/runs"
-      ]
+      "responseMs": 1555,
+      "capturedAt": "2026-12-10T22:15:28.204Z",
+      "issues": []
     },
     "degen": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1773,
-      "capturedAt": "2026-12-09T20:20:49.909Z",
+      "responseMs": 1977,
+      "capturedAt": "2026-12-10T22:15:32.235Z",
       "issues": []
     },
     "mickeys": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1514,
-      "capturedAt": "2026-12-09T20:20:53.469Z",
+      "responseMs": 1453,
+      "capturedAt": "2026-12-10T22:15:35.742Z",
       "issues": []
     },
     "icombo": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1453,
-      "capturedAt": "2026-12-09T20:20:56.972Z",
+      "responseMs": 1442,
+      "capturedAt": "2026-12-10T22:15:39.250Z",
       "issues": []
     }
   }
