@@ -1,102 +1,104 @@
 {
-  "generatedAt": "2026-12-15T00:46:16.472Z",
+  "generatedAt": "2026-12-16T02:05:33.728Z",
   "projects": {
     "sr1-map-studio": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 738,
-      "capturedAt": "2026-12-15T00:46:19.294Z",
+      "responseMs": 705,
+      "capturedAt": "2026-12-16T02:05:36.501Z",
       "issues": []
     },
     "sr1-creator": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 792,
-      "capturedAt": "2026-12-15T00:46:22.164Z",
+      "responseMs": 857,
+      "capturedAt": "2026-12-16T02:05:39.461Z",
       "issues": []
     },
     "chronoticker": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1451,
-      "capturedAt": "2026-12-15T00:46:25.888Z",
+      "responseMs": 2705,
+      "capturedAt": "2026-12-16T02:05:44.227Z",
       "issues": []
     },
     "blockwatch": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1730,
-      "capturedAt": "2026-12-15T00:46:29.935Z",
+      "responseMs": 1933,
+      "capturedAt": "2026-12-16T02:05:48.224Z",
       "issues": []
     },
     "cashflow-comp": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1327,
-      "capturedAt": "2026-12-15T00:46:33.578Z",
+      "responseMs": 1643,
+      "capturedAt": "2026-12-16T02:05:51.930Z",
       "issues": []
     },
     "project401k": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1312,
-      "capturedAt": "2026-12-15T00:46:37.190Z",
+      "responseMs": 1405,
+      "capturedAt": "2026-12-16T02:05:55.391Z",
       "issues": []
     },
     "calculat-bur": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1498,
-      "capturedAt": "2026-12-15T00:46:40.976Z",
-      "issues": []
+      "responseMs": 1288,
+      "capturedAt": "2026-12-16T02:05:58.739Z",
+      "issues": [
+        "request failed: api.coingecko.com (net::ERR_FAILED)"
+      ]
     },
     "dca": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1200,
-      "capturedAt": "2026-12-15T00:46:44.452Z",
+      "responseMs": 1514,
+      "capturedAt": "2026-12-16T02:06:02.319Z",
       "issues": []
     },
     "pogo-metrics": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1270,
-      "capturedAt": "2026-12-15T00:46:48.370Z",
+      "responseMs": 1824,
+      "capturedAt": "2026-12-16T02:06:06.233Z",
       "issues": []
     },
     "trainer-model": {
       "up": true,
-      "httpStatus": 200,
-      "responseMs": 2006,
-      "capturedAt": "2026-12-15T00:46:52.671Z",
+      "httpStatus": 304,
+      "responseMs": 2003,
+      "capturedAt": "2026-12-16T02:06:10.314Z",
       "issues": []
     },
     "silph-relay": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1125,
-      "capturedAt": "2026-12-15T00:46:56.086Z",
+      "responseMs": 1347,
+      "capturedAt": "2026-12-16T02:06:13.722Z",
       "issues": []
     },
     "degen": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1472,
-      "capturedAt": "2026-12-15T00:46:59.859Z",
+      "responseMs": 1821,
+      "capturedAt": "2026-12-16T02:06:17.607Z",
       "issues": []
     },
     "mickeys": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1363,
-      "capturedAt": "2026-12-15T00:47:03.584Z",
+      "responseMs": 1430,
+      "capturedAt": "2026-12-16T02:06:21.092Z",
       "issues": []
     },
     "icombo": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1441,
-      "capturedAt": "2026-12-15T00:47:07.287Z",
+      "responseMs": 1463,
+      "capturedAt": "2026-12-16T02:06:24.626Z",
       "issues": []
     }
   }
