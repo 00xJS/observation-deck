@@ -1,102 +1,102 @@
 {
-  "generatedAt": "2026-12-16T16:54:34.146Z",
+  "generatedAt": "2026-12-17T12:41:18.515Z",
   "projects": {
     "sr1-map-studio": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 890,
-      "capturedAt": "2026-12-16T16:54:37.101Z",
+      "responseMs": 830,
+      "capturedAt": "2026-12-17T12:41:21.410Z",
       "issues": []
     },
     "sr1-creator": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1056,
-      "capturedAt": "2026-12-16T16:54:40.588Z",
+      "responseMs": 760,
+      "capturedAt": "2026-12-17T12:41:24.253Z",
       "issues": []
     },
     "chronoticker": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 2913,
-      "capturedAt": "2026-12-16T16:54:45.551Z",
+      "responseMs": 1458,
+      "capturedAt": "2026-12-17T12:41:27.769Z",
       "issues": []
     },
     "blockwatch": {
-      "up": true,
-      "httpStatus": 200,
-      "responseMs": 1858,
-      "capturedAt": "2026-12-16T16:54:49.450Z",
-      "issues": []
+      "up": false,
+      "httpStatus": null,
+      "responseMs": null,
+      "capturedAt": "2026-12-17T12:41:57.835Z",
+      "error": "Navigation timeout of 30000 ms exceeded"
     },
     "cashflow-comp": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1709,
-      "capturedAt": "2026-12-16T16:54:53.205Z",
+      "responseMs": 1427,
+      "capturedAt": "2026-12-17T12:42:01.324Z",
       "issues": []
     },
     "project401k": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1435,
-      "capturedAt": "2026-12-16T16:54:56.683Z",
+      "responseMs": 1307,
+      "capturedAt": "2026-12-17T12:42:04.690Z",
       "issues": []
     },
     "calculat-bur": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1626,
-      "capturedAt": "2026-12-16T16:55:00.350Z",
+      "responseMs": 1540,
+      "capturedAt": "2026-12-17T12:42:08.290Z",
       "issues": []
     },
     "dca": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1415,
-      "capturedAt": "2026-12-16T16:55:03.815Z",
+      "responseMs": 1373,
+      "capturedAt": "2026-12-17T12:42:11.723Z",
       "issues": []
     },
     "pogo-metrics": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 2202,
-      "capturedAt": "2026-12-16T16:55:08.060Z",
+      "responseMs": 1647,
+      "capturedAt": "2026-12-17T12:42:15.431Z",
       "issues": []
     },
     "trainer-model": {
       "up": true,
-      "httpStatus": 304,
-      "responseMs": 2005,
-      "capturedAt": "2026-12-16T16:55:12.120Z",
+      "httpStatus": 200,
+      "responseMs": 2002,
+      "capturedAt": "2026-12-17T12:42:19.498Z",
       "issues": []
     },
     "silph-relay": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1620,
-      "capturedAt": "2026-12-16T16:55:15.783Z",
+      "responseMs": 1216,
+      "capturedAt": "2026-12-17T12:42:22.773Z",
       "issues": []
     },
     "degen": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1821,
-      "capturedAt": "2026-12-16T16:55:19.648Z",
+      "responseMs": 1472,
+      "capturedAt": "2026-12-17T12:42:26.306Z",
       "issues": []
     },
     "mickeys": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1512,
-      "capturedAt": "2026-12-16T16:55:23.218Z",
+      "responseMs": 1360,
+      "capturedAt": "2026-12-17T12:42:29.734Z",
       "issues": []
     },
     "icombo": {
       "up": true,
       "httpStatus": 200,
-      "responseMs": 1586,
-      "capturedAt": "2026-12-16T16:55:26.853Z",
+      "responseMs": 1368,
+      "capturedAt": "2026-12-17T12:42:33.170Z",
       "issues": []
     }
   }
